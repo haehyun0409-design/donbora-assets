@@ -405,14 +405,26 @@ summary::-webkit-details-marker{display:none}summary:before{content:"＋";float:
 </script>
 <script>
 (function(){
+  var SLUG="reading-2027";
   function post(){
     var h=Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-    try{parent.postMessage({donboraHeight:h,slug:"reading-2027"},"*");}catch(e){}
+    try{parent.postMessage({donboraHeight:h,slug:SLUG},"*");}catch(e){}
   }
   window.addEventListener("load",post);
   window.addEventListener("resize",post);
   if(window.ResizeObserver){try{new ResizeObserver(post).observe(document.body);}catch(e){}}
   setTimeout(post,300); setInterval(post,1200);
+  // 페이지 내 앵커 버튼을 부모(아임웹) 스크롤로 전달 — iframe 안에선 직접 스크롤이 안 되므로
+  document.addEventListener("click",function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a) return;
+    var id=a.getAttribute("href").slice(1);
+    var el=id?document.getElementById(id):null;
+    if(!el) return;
+    e.preventDefault();
+    var y=el.getBoundingClientRect().top + window.scrollY;
+    try{parent.postMessage({donboraScrollTo:y,slug:SLUG},"*");}catch(_){}
+  }, false);
 })();
 </script>
 </body>
