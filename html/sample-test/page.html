@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{height:100%;margin:0}.s{height:900px;border-bottom:1px solid #ccc}</style></head>
+<body><img src="img/01_a026d016.webp" style="width:100%"><a id="go" href="#b">아래로</a> <a id="ext" href="https://donbora.com/">바깥</a><img src="missing.jpg">
+<div class="s"></div><div class="s" id="b">B</div><div class="s"></div><!-- donbora-iframe:start -->
+<style>html,body{height:auto!important;min-height:0!important}</style>
+<script>
+(function(){
+  var SLUG="sample-test";
+  function h(){var b=document.body,c=getComputedStyle(b);return Math.ceil(b.scrollHeight+parseFloat(c.marginTop||0)+parseFloat(c.marginBottom||0));}
+  function post(){try{parent.postMessage({donboraHeight:h(),slug:SLUG},"*");}catch(e){}}
+  window.addEventListener("load",post);window.addEventListener("resize",post);
+  if(window.ResizeObserver){try{new ResizeObserver(post).observe(document.body);}catch(e){}}
+  setTimeout(post,300);setInterval(post,1500);
+  document.addEventListener("click",function(e){
+    var a=e.target.closest?e.target.closest("a[href]"):null; if(!a) return;
+    var href=a.getAttribute("href")||"";
+    if(href.charAt(0)==="#"){
+      var id=decodeURIComponent(href.slice(1)), el=id?document.getElementById(id)||document.getElementsByName(id)[0]:null;
+      if(id&&!el) return;
+      e.preventDefault();
+      var y=el?el.getBoundingClientRect().top+window.scrollY:0;
+      try{parent.postMessage({donboraScrollTo:y,slug:SLUG},"*");}catch(_){}
+      return;
+    }
+    if(/^javascript:/i.test(href)) return;
+    if(!a.target||a.target==="_self") a.target="_top";   // iframe 안에서 열리지 않게
+  },true);
+  document.addEventListener("submit",function(e){var f=e.target;if(f&&(!f.target||f.target==="_self"))f.target="_top";},true);
+})();
+</script>
+<!-- donbora-iframe:end -->
+</body><!-- donbora-build:261223122548 --></html>
